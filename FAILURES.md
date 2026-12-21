@@ -1,6 +1,6 @@
 # What failed and why
 
-The assistant answered all 24 direct questions correctly. On the eight harder variants it answered only three correctly. The overall 27/32 exact score hides how strongly the system depends on familiar wording.
+The original assistant answered all 24 direct questions correctly. On the eight harder variants it answered only three correctly. The overall 27/32 exact score hides how strongly the system depends on familiar wording.
 
 ## Five missed answers
 
@@ -16,6 +16,10 @@ Three of 31 emitted claims failed citation support. Besides the projector and ta
 
 The reverse happened twice. Questions about a guitar case and a bicycle repair manual produced supported facts about a guitar and a repair kit. Both answers were irrelevant. Only two of four unsupported questions triggered abstention.
 
-## Next experiment
+## What changed and what still fails
 
-Resolve the item before extracting its field. Require agreement between the resolved item and citation, and ask for clarification on uncertain matches. Compare rejection and exact accuracy alongside faithfulness so abstaining more often cannot mask lost answers. Test on fresh paraphrases before drawing conclusions beyond this synthetic catalog.
+Alias normalization and title promotion recovered the four top-ranked misses. Requiring one matching guide for both item and value eliminated the three unsupported claims. Return phrasing now maps to loan duration. The assistant correctly rejected all four unsupported requests while answering all 32 answerable ones.
+
+On [additional stress cases](stress-trace.tsv), “portable computer” still returned no evidence. Neither word appears in the laptop guide and the phrase could also describe a tablet. Asking which device the reader intended would be safer than forcing a match.
+
+Both sets informed tuning, including aliases for sketching and wireless hotspots. Perfect citation support follows from copying structured facts from one guide. It cannot establish that the chosen guide matches the reader’s intent. A future test should use independently written questions and allow clarification for ambiguous requests.

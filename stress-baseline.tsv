@@ -1,0 +1,13 @@
+question	doc	field	expected	retrieved	prediction	hit1	hit3	faithful	correct	coverage	rejected
+Where do I pick up a notebook PC?	laptop	Pickup location	the help desk		abstain	False	False	N/A	False	False	N/A
+What is included with the wireless hotspot?	mobile-hotspot	Includes	a charging cable	mobile-hotspot	Mobile hotspot | Includes | a charging cable | mobile-hotspot	True	True	True	True	True	N/A
+How long can I borrow a screen for the projector?	projector-screen	Loan period	5 days	projector-screen, projector	Projector | Loan period | 5 days | projector-screen	True	True	False	False	True	N/A
+Where do I collect a stand for my laptop?	laptop-stand	Pickup location	the help desk	laptop-stand, laptop, projector-screen	Laptop | Pickup location | the help desk | laptop-stand	True	True	False	False	True	N/A
+What comes with a tablet for sketching?	drawing-tablet	Includes	a pressure pen	tablet, drawing-tablet	Tablet | Includes | a stylus | tablet	False	True	True	False	True	N/A
+Where can I collect the kit with binoculars?	birding-kit	Pickup location	the garden gate	birding-kit, podcast-kit, repair-kit	Birding kit | Pickup location | the garden gate | birding-kit	True	True	True	True	True	N/A
+When must I return my keyboard?	keyboard	Loan period	14 days	keyboard	abstain	True	True	N/A	False	False	N/A
+What comes with the portable computer?	laptop	Includes	a power adapter		abstain	False	False	N/A	False	False	N/A
+Where do I collect a tablet cover?	-	-	-	tablet, drawing-tablet	Tablet | Pickup location | the help desk | tablet	N/A	N/A	True	N/A	N/A	False
+How long can I keep a camera kit or a podcast kit?	-	-	-	podcast-kit, camera-kit, video-camera	Podcast kit | Loan period | 2 days | podcast-kit	N/A	N/A	True	N/A	N/A	False
+Where can I collect a spare guitar string?	-	-	-	guitar, camera-kit	Guitar | Pickup location | the music room | guitar	N/A	N/A	True	N/A	N/A	False
+What comes with a bicycle?	-	-	-		abstain	N/A	N/A	N/A	N/A	N/A	True

@@ -25,3 +25,22 @@ class LabTests(unittest.TestCase):
         self.assertEqual(generate(q, retrieve(q)[:3]), ('Guitar', 'Loan period', '28 days', 'guitar'))
         self.assertIsNone(generate(q, []))
         self.assertIsNone(generate('Guitar price?', ['guitar']))
+
+    def test_resolution(self):
+        for q, key in [('Where is USB microphone pickup?', 'usb-microphone'),
+                       ('What comes with a stand for a laptop?', 'laptop-stand'),
+                       ('How long can I keep a notebook computer?', 'laptop'),
+                       ('Where can I collect a graphics tablet?', 'drawing-tablet'),
+                       ('When is the keyboard due back?', 'keyboard')]:
+            with self.subTest(q=q):
+                context = retrieve(q)[:3]
+                self.assertEqual(context[0], key)
+                self.assertTrue(supported(generate(q, context), context))
+
+    def test_wrong_or_ambiguous_source(self):
+        q = 'Where do I collect the camera kit with a microphone?'
+        self.assertIsNone(generate(q, ['video-camera']))
+        self.assertEqual(generate(q, ['video-camera', 'camera-kit'])[-1], 'camera-kit')
+        for q in ['Where is the guitar case?', 'What comes with a tablet or laptop?',
+                  'How long can I keep the bicycle repair manual?']:
+            self.assertIsNone(generate(q, retrieve(q)[:3]))

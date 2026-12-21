@@ -2,6 +2,10 @@
 
 A library lending assistant over [24 original, fictional guides](docs). Ask about a loan period, pickup location or included accessory. Python 3.9+ is the only dependency. No API key, model download or network access is required.
 
+## [Before and after](results.md)
+
+On the original questions, Hit@1 rose from 87.5% to 100% and citation faithfulness from 90.3% to 100%. The assistant answered all 32 answerable questions and rejected all four unsupported requests. On [12 additional stress cases](challenge.tsv), it answered seven of eight answerable questions correctly. Both sets informed development. These are regression results on a small synthetic catalog.
+
 ## Run
 
 From the repository root, run
@@ -13,11 +17,16 @@ python3 -m unittest
 ```
 
 The first command prints `Telescope — includes: a star chart. [docs/telescope.md]`.
-The second rewrites the [results table](results.md) and [question-level trace](trace.tsv). See [failure analysis](FAILURES.md) for examples.
+The second command runs both versions on both datasets. It rewrites the [results table](results.md) and four linked TSV traces. See [failure analysis](FAILURES.md) for examples.
 
 ## Pipeline
 
-Each Markdown file is one passage. BM25 ranks titles and field values with k1 = 1.2 and b = 0.75. Only positive matches qualify. Ties use filename order. The generator receives up to three passages and uses the first for its value and citation. It detects a field with regular expressions and uses the longest catalog title in the question as subject, falling back to the retrieved title. Missing intent or evidence triggers abstention. This is a deterministic template generator without an LLM.
+Each Markdown guide is one passage. Both versions use BM25 over titles and field values with k1 = 1.2 and b = 0.75. Only positive matches qualify. Ties use filename order.
+
+- **Before** uses the [original ranking and answer rules](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/tree/e052bdfb9e56eed4841af7da37fa0739bdc1d61c). It combines a title inferred from the question with the first result's value.
+- **After** normalizes catalog aliases and reversed compound names, then promotes a single resolved item within BM25 results. A unique included accessory can also identify the item. Multiple named items, unrecognized item suffixes and missing evidence trigger abstention. The generator extracts the title, field value and citation from one matching top-three guide. Return questions yield a loan duration.
+
+Both versions use templates and intent rules without an LLM.
 
 ## Evaluation
 
@@ -26,6 +35,7 @@ Each Markdown file is one passage. BM25 ranks titles and field values with k1 = 
 - Hit@k counts answerable questions with the intended file in the first k results.
 - Faithfulness checks every emitted claim, including responses to unsupported questions. The cited passage must be retrieved and match the subject, field and value together. Abstentions are excluded. This exact check depends on the structured format.
 - Exact answer compares the same three components with the gold answer independently of citation. Abstentions count as misses on answerable questions.
+- Coverage is the fraction of answerable questions that receive an answer.
 - Correct rejection measures abstention on unsupported questions only.
 
 To extend the corpus, copy a guide's format with a unique title and filename, add labeled rows to cases.tsv and rerun the tests and evaluation.
