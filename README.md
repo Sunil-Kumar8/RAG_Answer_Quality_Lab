@@ -6,7 +6,7 @@ This project uses a small library catalog to measure that gap. It runs offline w
 
 ## Try it
 
-[Open the live demo](https://sunil-kumar8.github.io/RAG_Answer_Quality_Lab/) to compare all five versions. The first visit downloads Python via Pyodide from jsDelivr. Questions run in your browser. Codex wrote the HTML and JavaScript demo.
+[Open the live demo](https://sunil-kumar8.github.io/RAG_Answer_Quality_Lab/) to compare all five versions. Pick an item for instant details or switch to Hinglish for guidance. Quick answers are precomputed with V5. Run `python3 build_quick.py` after editing the catalog. The first custom question downloads Python via Pyodide from jsDelivr. Questions run in your browser. Codex wrote the HTML and JavaScript demo.
 
 For offline use, clone the project and run the Python CLI.
 

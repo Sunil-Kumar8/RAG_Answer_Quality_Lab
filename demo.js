@@ -1,35 +1,70 @@
 const el = id => document.getElementById(id);
 const repo = 'https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/blob/main/';
-const guides = [
-  "docs/audio-recorder.md",
-  "docs/birding-kit.md",
-  "docs/board-game.md",
-  "docs/camera-kit.md",
-  "docs/drawing-tablet.md",
-  "docs/garden-tools.md",
-  "docs/guitar.md",
-  "docs/keyboard.md",
-  "docs/laptop-stand.md",
-  "docs/laptop.md",
-  "docs/microscope.md",
-  "docs/mobile-hotspot.md",
-  "docs/phone-charger.md",
-  "docs/podcast-kit.md",
-  "docs/projector-screen.md",
-  "docs/projector.md",
-  "docs/puzzle.md",
-  "docs/repair-kit.md",
-  "docs/sewing-machine.md",
-  "docs/tablet.md",
-  "docs/telescope.md",
-  "docs/tripod.md",
-  "docs/usb-microphone.md",
-  "docs/video-camera.md"
-];
+const guides = Object.keys(catalog).map(key => 'docs/' + key + '.md');
+let hindi = false;
+let selected = 'laptop';
+let request = 0;
+const labels = [...document.querySelectorAll('[data-hi]')];
+for (const label of labels) label.dataset.en = label.textContent;
+
+function clearAnswer() {
+  request++;
+  el('result').hidden = true;
+  el('submit').disabled = false;
+}
+
+function choose(key) {
+  clearAnswer();
+  el('question').value = '';
+  selected = key;
+  const [name, duration, place, extra] = catalog[key];
+  el('item').textContent = name;
+  el('duration').textContent = hindi ? duration.replace('days', 'din').replace('hours', 'ghante') : duration;
+  el('place').textContent = place.replace(/^the /, '');
+  el('extra').textContent = extra;
+  el('guide').href = repo + 'docs/' + key + '.md';
+  el('items').value = key;
+  updateMenu();
+  for (const button of document.querySelectorAll('[data-key]')) {
+    button.setAttribute('aria-pressed', button.dataset.key === key);
+  }
+}
+
+for (const button of document.querySelectorAll('[data-key]')) {
+  button.onclick = () => choose(button.dataset.key);
+}
+for (const [key, [title]] of Object.entries(catalog)) {
+  el('items').add(new Option(title, key));
+}
+function updateMenu() {
+  const prefix = hindi ? '24 items mein se chuno' : 'Browse all 24 items';
+  for (const option of el('items').options) {
+    option.textContent = (option.selected ? prefix + ' · ' : '') + catalog[option.value][0];
+  }
+}
+el('items').onchange = () => choose(el('items').value);
+el('lang').onclick = () => {
+  hindi = !hindi;
+  el('lang').textContent = hindi ? 'English' : 'Hinglish';
+  for (const label of labels) label.textContent = hindi ? label.dataset.hi : label.dataset.en;
+  const duration = catalog[selected][1];
+  el('duration').textContent = hindi ? duration.replace('days', 'din').replace('hours', 'ghante') : duration;
+  updateMenu();
+};
+choose(selected);
 let python;
 
 async function boot() {
-  const runtime = await loadPyodide();
+  if (!window.loadPyodide) {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  }
+  const runtime = await loadPyodide({indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
   runtime.FS.mkdir('/home/pyodide/docs');
   const files = ['lab.py', 'v3.py', 'v4.py', 'v5.py', ...guides];
   await Promise.all(files.map(async path => {
@@ -82,31 +117,32 @@ function show(answer, guides) {
 async function submit() {
   const question = el('question').value.trim();
   if (!question) return;
+  const id = ++request;
   el('submit').disabled = true;
+  el('result').hidden = false;
+  el('source').hidden = el('evidence').hidden = true;
+  el('evidence').open = false;
+  el('answer').textContent = hindi ? 'Jawab dhoondh rahe hain…' : 'Looking up your question…';
+  el('status').textContent = hindi ? 'Pehli baar thoda time lag sakta hai.' : 'The first question takes a moment to load.';
+  el('result').scrollIntoView({block:'nearest'});
   try {
     python ??= boot();
     const ask = await python;
-    if (question === el('question').value.trim()) {
-      show(...JSON.parse(ask(question, el('version').value)));
-    }
+    if (id !== request) return;
+    show(...JSON.parse(ask(question, el('version').value)));
   } catch (error) {
     console.error(error);
-    el('answer').textContent = 'The library couldn’t load.';
-    el('status').textContent = 'Check your connection and reload this page.';
-    el('source').hidden = el('evidence').hidden = true;
+    python = null;
+    if (id !== request) return;
+    el('answer').textContent = 'Couldn’t load custom answers. Try again.';
+    el('status').textContent = 'You can still choose any item above.';
   } finally {
-    el('submit').disabled = false;
+    if (id === request) el('submit').disabled = false;
   }
 }
-
-el('ask').onsubmit = event => { event.preventDefault(); submit(); };
+el('ask').onsubmit = event => {event.preventDefault(); submit();};
 el('version').onchange = submit;
-el('question').oninput = () => {
-  el('source').hidden = el('evidence').hidden = true;
-  el('answer').textContent = 'Ready for your question';
-  el('status').textContent = 'Press Enter or select Ask.';
-};
+el('question').oninput = clearAnswer;
 for (const button of document.querySelectorAll('[data-question]')) {
-  button.onclick = () => { el('question').value = button.dataset.question; submit(); };
+  button.onclick = () => {el('question').value = button.dataset.question; submit();};
 }
-submit();
