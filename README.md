@@ -2,7 +2,13 @@
 
 A library lending assistant over [24 original, fictional guides](docs). Ask about a loan period, pickup location or included accessory. Python 3.9+ is the only dependency. No API key, model download or network access is required.
 
-## [Before and after](results.md)
+## [Three-version comparison](results.md)
+
+On [30 fresh questions](fresh.tsv), V3 raised coverage and exact accuracy from 11/24 to 19/24 versus V2. Citation support stayed at 100% (21/21 for V3). V3 tied V1 on exact answers and declined four of six unsupported questions. See the [failure analysis and evaluation protocol](FRESH.md).
+
+### Earlier V1 and V2 comparisons
+
+All earlier sets informed V3 development.
 
 **Held-out results.** On [30 unseen questions](heldout.tsv), Hit@1 stayed at 20/24. Citation faithfulness rose from 22/25 to 15/15, while exact answers fell from 17/24 to 13/24. The revised assistant abstained on ten answerable questions. See the [held-out failure analysis](HELDOUT.md) for the paired comparison and freeze history.
 
@@ -13,22 +19,24 @@ A library lending assistant over [24 original, fictional guides](docs). Ask abou
 From the repository root, run
 
 ```sh
-python3 lab.py "What comes with the telescope?"
+python3 v3.py "What comes with the telescope?"
 python3 evaluate.py
 python3 -m unittest
 ```
 
 The first command prints `Telescope — includes: a star chart. [docs/telescope.md]`.
-The second command runs both versions on all three datasets. It rewrites the [results table](results.md) and six linked TSV traces. See [development failure analysis](FAILURES.md) for examples.
+The second command runs V1, V2 and V3 on the fresh set and reproduces the historical V1/V2 comparisons. It rewrites the [results table](results.md) and nine linked traces. See [development failure analysis](FAILURES.md) for examples.
 
 ## Pipeline
 
-Each Markdown guide is one passage. Both versions use BM25 over titles and field values with k1 = 1.2 and b = 0.75. Only positive matches qualify. Ties use filename order.
+Each Markdown guide is one passage. All versions use BM25 over titles and field values with k1 = 1.2 and b = 0.75. Only positive matches qualify. Ties use filename order.
 
-- **Before** uses the [original ranking and answer rules](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/tree/e052bdfb9e56eed4841af7da37fa0739bdc1d61c). It combines a title inferred from the question with the first result's value.
-- **After** normalizes catalog aliases and reversed compound names, then promotes a single resolved item within BM25 results. A unique included accessory can also identify the item. Multiple named items, unrecognized item suffixes and missing evidence trigger abstention. The generator extracts the title, field value and citation from one matching top-three guide. Return questions yield a loan duration.
+- **V1** uses the [original ranking and answer rules](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/tree/e052bdfb9e56eed4841af7da37fa0739bdc1d61c). It combines a title inferred from the question with the first result's value.
+- **V2** normalizes catalog aliases and reversed compound names, then promotes a single resolved item within BM25 results. A unique included accessory can also identify the item. Multiple named items, unrecognized item suffixes and missing evidence trigger abstention. The generator extracts the title, field value and citation from one matching top-three guide. Return questions yield a loan duration.
 
-Both versions use templates and intent rules without an LLM.
+- **V3** expands catalog aliases, handles some exclusions and accepts more wording after a title. It checks for a single supported intent separately and extracts the answer only from the identified guide in the retrieved context.
+
+All versions use templates and intent rules without an LLM.
 
 ## Evaluation
 

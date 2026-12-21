@@ -1,0 +1,31 @@
+question	doc	field	expected	retrieved	prediction	hit1	hit3	faithful	correct	coverage	rejected
+Where do I collect an audio recorder on the day of my interview?	audio-recorder	Pickup location	the studio	audio-recorder	Audio recorder | Pickup location | the studio | audio-recorder	True	True	True	True	True	N/A
+What comes with the birding kit if I borrow one for a nature walk?	birding-kit	Includes	binoculars	birding-kit, podcast-kit, repair-kit	Birding kit | Includes | binoculars | birding-kit	True	True	True	True	True	N/A
+I'm planning a tournament. What's the loan period for a board game?	board-game	Loan period	14 days	board-game	Board game | Loan period | 14 days | board-game	True	True	True	True	True	N/A
+How many days can volunteers keep the gardening tools for a cleanup?	garden-tools	Loan period	4 days	garden-tools, audio-recorder, birding-kit	Garden tools | Loan period | 4 days | garden-tools	True	True	True	True	True	N/A
+What do you supply alongside the microscope?	microscope	Includes	six slides	microscope	abstain	True	True	N/A	False	False	N/A
+Is the phone charger loan measured in hours or days, and how long is it?	phone-charger	Loan period	3 hours	phone-charger, laptop, audio-recorder	Phone charger | Loan period | 3 hours | phone-charger	True	True	True	True	True	N/A
+For how long may our club check out the podcast kit this term?	podcast-kit	Loan period	2 days	podcast-kit, birding-kit, repair-kit	Podcast kit | Loan period | 2 days | podcast-kit	True	True	True	True	True	N/A
+Who handles pickup of a puzzle for a family night?	puzzle	Pickup location	the youth desk	puzzle	Puzzle | Pickup location | the youth desk | puzzle	True	True	True	True	True	N/A
+What tool is included when I borrow the repair kit from the makerspace?	repair-kit	Includes	a screwdriver	repair-kit, sewing-machine, birding-kit	Repair kit | Includes | a screwdriver | repair-kit	True	True	True	True	True	N/A
+Which counter should I visit for a sewing machine tomorrow?	sewing-machine	Pickup location	the makerspace	sewing-machine	abstain	True	True	N/A	False	False	N/A
+How long can a student borrow the regular tablet, not the drawing tablet?	tablet	Loan period	7 days	drawing-tablet, tablet	Drawing tablet | Loan period | 3 days | drawing-tablet	False	True	True	False	True	N/A
+What's the maximum checkout time for a tripod?	tripod	Loan period	10 days	tripod	abstain	True	True	N/A	False	False	N/A
+What comes with the USB microphone besides the mic itself?	usb-microphone	Includes	a desk stand	usb-microphone, video-camera	USB microphone | Includes | a desk stand | usb-microphone	True	True	True	True	True	N/A
+What accessories are bundled with the camcorder?	video-camera	Includes	a microphone		abstain	False	False	N/A	False	False	N/A
+Where is the camera kit handed over to borrowers?	camera-kit	Pickup location	the media desk	camera-kit, video-camera, birding-kit	Camera kit | Pickup location | the media desk | camera-kit	True	True	True	True	True	N/A
+I'm borrowing a tablet for digital art. What comes with the drawing tablet model?	drawing-tablet	Includes	a pressure pen	drawing-tablet, tablet	Drawing tablet | Includes | a pressure pen | drawing-tablet	True	True	True	True	True	N/A
+How long can I have the guitar out before it needs to go back?	guitar	Loan period	28 days	guitar	Guitar | Loan period | 28 days | guitar	True	True	True	True	True	N/A
+What extra equipment comes with the keyboard for practice sessions?	keyboard	Includes	a sustain pedal	keyboard	Keyboard | Includes | a sustain pedal | keyboard	True	True	True	True	True	N/A
+Where do I go for laptop pickup if I already have a stand?	laptop	Pickup location	the help desk	laptop-stand, laptop, projector-screen	Laptop | Pickup location | the help desk | laptop-stand	False	True	False	True	True	N/A
+How many days can I use a laptop stand at home?	laptop-stand	Loan period	14 days	laptop-stand, laptop, projector-screen	Laptop stand | Loan period | 14 days | laptop-stand	True	True	True	True	True	N/A
+What's the borrowing limit in days for the mobile hotspot?	mobile-hotspot	Loan period	21 days	mobile-hotspot, audio-recorder, birding-kit	Mobile hotspot | Loan period | 21 days | mobile-hotspot	True	True	True	True	True	N/A
+Which cable is included with the projector for classroom presentations?	projector	Includes	an HDMI cable	projector, mobile-hotspot, projector-screen	Projector | Includes | an HDMI cable | projector	True	True	True	True	True	N/A
+Where should the film club pick up its projection screen?	projector-screen	Pickup location	the events office	projector-screen	Projector screen | Pickup location | the events office | projector-screen	True	True	True	True	True	N/A
+What comes with the telescope to help identify constellations?	telescope	Includes	a star chart	telescope, tablet, laptop	Telescope | Includes | a star chart | telescope	True	True	True	True	True	N/A
+How long does it take to charge the tablet?	-	-	-	tablet, drawing-tablet	Tablet | Loan period | 7 days | tablet	N/A	N/A	True	N/A	N/A	False
+Where can I buy a guitar like the one in the catalog?	-	-	-	guitar	Guitar | Pickup location | the music room | guitar	N/A	N/A	True	N/A	N/A	False
+What is the refundable deposit for a microscope?	-	-	-	microscope	abstain	N/A	N/A	N/A	N/A	N/A	True
+How many times can we renew a board game?	-	-	-	board-game	abstain	N/A	N/A	N/A	N/A	N/A	True
+Where can I pick up a laminator for a school project?	-	-	-		abstain	N/A	N/A	N/A	N/A	N/A	True
+Does the phone charger support fast charging?	-	-	-	phone-charger, mobile-hotspot	abstain	N/A	N/A	N/A	N/A	N/A	True

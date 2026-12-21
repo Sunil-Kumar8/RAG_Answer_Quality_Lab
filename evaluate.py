@@ -1,4 +1,5 @@
 import csv
+import v3
 from lab import baseline_generate, bm25, ROOT, DOCS, generate, retrieve
 
 
@@ -43,9 +44,22 @@ def score(rows, key):
 
 
 def evaluate():
-    table = ['# Answer quality before and after', '',
+    versions = [(bm25, baseline_generate), (retrieve, generate), (v3.retrieve, v3.generate)]
+    runs = [run('fresh.tsv', rank, answer, f'fresh-v{i}.tsv')
+            for i, (rank, answer) in enumerate(versions, 1)]
+    table = ['# Answer quality across three versions', '',
+             '## Fresh evaluation on 30 unseen questions', '',
+             '[Questions](fresh.tsv) · [V1](fresh-v1.tsv) · [V2](fresh-v2.tsv) · [V3](fresh-v3.tsv) · [Analysis](FRESH.md)', '',
+             'Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.', '',
+             '| Metric | V1 baseline | V2 strict | V3 |', '|---|---:|---:|---:|']
+    for key, label in [('hit1', 'Hit@1'), ('hit3', 'Hit@3'), ('faithful', 'Faithfulness'),
+                       ('correct', 'Exact answer'), ('rejected', 'Correct rejection'),
+                       ('coverage', 'Coverage')]:
+        table.append('| ' + label + ' | ' + ' | '.join(score(rows, key)[0] for rows in runs) + ' |')
+    table.extend(['', '## Historical V1 and V2 comparisons', '',
+             'All three older sets informed V3 development.', '',
              'Both versions use the same guides and scoring rules. Changes are in percentage points.',
-             '', 'Faithfulness counts emitted answers. Coverage counts answerable questions that received an answer.']
+             '', 'Faithfulness counts emitted answers. Coverage counts answerable questions that received an answer.'])
     for dataset, title, prefix in [('heldout.tsv', '30 held-out questions (no tuning)', 'heldout-'),
                                    ('cases.tsv', 'Original 36 cases (used for tuning)', ''),
                                    ('challenge.tsv', '12 additional stress cases (used for tuning)', 'stress-')]:

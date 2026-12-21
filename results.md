@@ -1,4 +1,23 @@
-# Answer quality before and after
+# Answer quality across three versions
+
+## Fresh evaluation on 30 unseen questions
+
+[Questions](fresh.tsv) · [V1](fresh-v1.tsv) · [V2](fresh-v2.tsv) · [V3](fresh-v3.tsv) · [Analysis](FRESH.md)
+
+Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.
+
+| Metric | V1 baseline | V2 strict | V3 |
+|---|---:|---:|---:|
+| Hit@1 | 21/24 (87.5%) | 22/24 (91.7%) | 23/24 (95.8%) |
+| Hit@3 | 23/24 (95.8%) | 23/24 (95.8%) | 24/24 (100.0%) |
+| Faithfulness | 21/22 (95.5%) | 12/12 (100.0%) | 21/21 (100.0%) |
+| Exact answer | 19/24 (79.2%) | 11/24 (45.8%) | 19/24 (79.2%) |
+| Correct rejection | 4/6 (66.7%) | 5/6 (83.3%) | 4/6 (66.7%) |
+| Coverage | 20/24 (83.3%) | 11/24 (45.8%) | 19/24 (79.2%) |
+
+## Historical V1 and V2 comparisons
+
+All three older sets informed V3 development.
 
 Both versions use the same guides and scoring rules. Changes are in percentage points.
 
