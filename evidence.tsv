@@ -1,0 +1,31 @@
+question	doc	field	expected
+Which desk should our photography club visit to collect camera kits?	camera-kit	Pickup location	the media desk
+Does the video camera come with a microphone?	video-camera	Includes	a microphone
+How long are tripods loaned out to students?	tripod	Loan period	10 days
+What comes with an audio recorder to reduce wind noise?	audio-recorder	Includes	a windscreen
+Where can visiting speakers pick up USB microphones for an event?	usb-microphone	Pickup location	the media desk
+Are two headphones included with a podcast kit?	podcast-kit	Includes	two headphones
+How many hours can a visitor keep one of the library laptops?	laptop	Loan period	6 hours
+What is included when borrowing a stand for a laptop?	laptop-stand	Includes	a travel pouch
+Where can I find a tablet to borrow for reading?	tablet	Pickup location	the help desk
+What's the loan duration for graphics tablets used in class?	drawing-tablet	Loan period	3 days
+Does the projector include an HDMI cable?	projector	Includes	an HDMI cable
+Which office handles pickup of projector screens for conferences?	projector-screen	Pickup location	the events office
+How many days are mobile hotspots lent out for?	mobile-hotspot	Loan period	21 days
+What comes in the box with the phone charger?	phone-charger	Includes	a wall plug
+Where do I go for a telescope before our astronomy outing?	telescope	Pickup location	the science room
+What accessories are provided when we check out microscopes?	microscope	Includes	six slides
+How long is a birdwatching kit checked out for?	birding-kit	Loan period	10 days
+Where should a community group collect garden tools on planting day?	garden-tools	Pickup location	the garden gate
+Does a sewing machine come with three bobbins?	sewing-machine	Includes	three bobbins
+What's the time limit on borrowing a repair kit from the library?	repair-kit	Loan period	5 days
+Where on the keyboard is the volume control?	-	-	-
+Is a hard case included with the guitar?	-	-	-
+Where can I find the model number of the audio recorder?	-	-	-
+Does the telescope come with a tripod?	-	-	-
+Which batteries are included with the board game?	-	-	-
+Where is the charging port on a mobile hotspot?	-	-	-
+Does the puzzle include a storage mat?	-	-	-
+How long does it take to set up the projector screen?	-	-	-
+Where can I collect a portable scanner for digitizing photos?	-	-	-
+Can I keep a laptop overnight for an extra fee?	-	-	-
