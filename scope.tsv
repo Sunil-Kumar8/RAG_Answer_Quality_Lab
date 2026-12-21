@@ -1,0 +1,31 @@
+question	doc	field	expected
+For a class documentary, where do we pick up a camcorder?	video-camera	Pickup location	the media desk
+What is the loan length for the camera kit if I check it out today?	camera-kit	Loan period	7 days
+What comes with the tripod to make it easier to transport?	tripod	Includes	a carrying bag
+How long may a journalist borrow the voice recorder for interviews?	audio-recorder	Loan period	5 days
+Where should I go to borrow the USB mic for band practice?	usb-microphone	Pickup location	the media desk
+What extras are in the podcast kit for the hosts?	podcast-kit	Includes	two headphones
+How many hours do I have before the borrowed notebook PC is due back?	laptop	Loan period	6 hours
+Which desk handles loans of stands for laptops?	laptop-stand	Pickup location	the help desk
+What is supplied with the standard tablet for writing on it?	tablet	Includes	a stylus
+Is there a specific counter where I can collect a pen tablet?	drawing-tablet	Pickup location	the design lab
+What's the checkout limit for a projector borrowed for a lecture?	projector	Loan period	2 days
+What comes with a projection screen to hold it upright?	projector-screen	Includes	a floor stand
+For how long can a traveler take out a pocket WiFi device?	mobile-hotspot	Loan period	21 days
+At which desk can a visitor collect a cell phone charger?	phone-charger	Pickup location	the front desk
+What is included in a telescope loan for navigating the night sky?	telescope	Includes	a star chart
+I need a microscope for biology. What is the borrowing period?	microscope	Loan period	7 days
+Where is the birdwatching kit issued to groups?	birding-kit	Pickup location	the garden gate
+What protective gear comes with the garden tools?	garden-tools	Includes	gloves
+How much time do I get to finish a project with the sewing machine on loan?	sewing-machine	Loan period	7 days
+Where can I pick up the repair kit to use on a broken shelf?	repair-kit	Pickup location	the makerspace
+Where can I purchase another copy of the board game?	-	-	-
+How long does it usually take to finish the puzzle?	-	-	-
+Where can I get the guitar repaired if a string snaps?	-	-	-
+How long does the keyboard run on a single charge?	-	-	-
+Which desk can help me reserve a telescope for next month?	-	-	-
+Where can I download the software for the drawing tablet?	-	-	-
+How many days will I have to wait for a laptop if all are checked out?	-	-	-
+Where is the serial number printed on the projector?	-	-	-
+Does the camera kit include a waterproof housing?	-	-	-
+Where can I pick up a portable DVD player?	-	-	-
