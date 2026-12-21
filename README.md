@@ -6,6 +6,10 @@ This project uses a small library catalog to measure that gap. It runs offline w
 
 ## Try it
 
+[Open the live demo](https://sunil-kumar8.github.io/RAG_Answer_Quality_Lab/) to compare all five versions. The first visit downloads Python via Pyodide from jsDelivr. Questions run in your browser. Codex wrote the HTML and JavaScript demo.
+
+For offline use, clone the project and run the Python CLI.
+
 ```sh
 git clone https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab.git
 cd RAG_Answer_Quality_Lab

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG Answer Quality Lab · Library Q&A</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162c33;--teal:#006557;--line:#d7ded9;--paper:#f7f8f4}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(900px,91%);margin:auto}
+header,footer,.row,form{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:1px solid var(--line);font-weight:700}
+a{color:var(--teal);text-underline-offset:4px}header a,footer{font-size:14px}
+.logo{display:flex;align-items:center;gap:10px}
+svg{flex:none}
+.hero{padding:52px 0 27px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(39px,6vw,64px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+p,small,footer{color:#506467}
+.tag{font:bold 12px monospace;letter-spacing:.11em;color:var(--teal);text-transform:uppercase}
+form{padding:8px;background:white;border:1px solid #aabbb4;border-radius:15px;box-shadow:0 5px 16px #002e2410}
+form:focus-within{outline:2px solid var(--teal)}
+input,button,select{font:inherit;color:inherit}
+input{border:none;outline:none;padding:10px;width:100%;min-width:0}
+button,select{cursor:pointer}
+button{border:0;border-radius:10px;background:var(--teal);color:white;font-weight:600;padding:13px 24px;white-space:nowrap}
+button:disabled{opacity:.65;cursor:wait}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+.samples button,select{color:var(--ink);background:transparent;border:1px solid var(--line);font-size:14px;font-weight:500;border-radius:20px;padding:7px 14px}
+.samples button:hover,select:hover{background:#e4eee8}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:26px;margin:20px 0}
+h2{font:normal 30px Georgia,serif;margin:13px 0}
+#source{display:inline-block;margin-top:14px}
+#source[hidden]{display:none}
+details{padding-top:16px;border-top:1px solid var(--line);margin-top:20px}
+summary{cursor:pointer;font-weight:600}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:15px}
+#facts b,small{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stats b{display:block;font:normal 32px Georgia,serif;color:var(--teal)}
+footer{padding:8px 0 32px;flex-wrap:wrap}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}#facts{grid-template-columns:1fr}.hero{padding:30px 0 20px}section{padding:18px}form{flex-wrap:wrap}form button{width:100%}.row{flex-wrap:wrap}header{font-size:14px}select{max-width:100%}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header><span class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#006557"/><path d="M7 8v16m5-16v16m5-16 6 16" stroke="white" stroke-width="3"/></svg>RAG Answer Quality Lab</span><a href="https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab">GitHub ↗</a></header>
+<main>
+<div class="hero"><span class="tag">Library demo · 24 fictional guides</span>
+<h1>Ask the lending desk.</h1>
+<p>Ask in English about loan periods, pickup locations or included accessories.</p></div>
+<form id="ask"><input id="question" aria-label="Question in English" value="What comes with the telescope?" maxlength="350" required><button id="submit">Ask ↗</button></form>
+<div class="samples">
+<button data-question="Where can I collect a guitar?">Guitar pickup</button>
+<button data-question="How long can I keep a laptop?">Laptop loan</button>
+<button data-question="Does the projector include an HDMI cable?">Projector accessories</button>
+<button data-question="How much is the laptop rental fee?">Rental fees</button>
+</div>
+<section>
+<div class="row"><label class="tag" for="version">Answer</label><select id="version" aria-label="Pipeline version"><option value="5">V5 · Evidence checks</option><option value="4">V4 · Scope checks</option><option value="3">V3 · Catalog matching</option><option value="2">V2 · Strict matching</option><option value="1">V1 · BM25 baseline</option></select></div>
+<div aria-live="polite"><h2 id="answer">Loading the library…</h2><p id="status">Starting Python in your browser. The first visit may take a moment.</p></div>
+<a id="source" hidden></a>
+<details id="evidence" hidden><summary>Retrieved guides</summary><div id="facts"></div></details>
+</section>
+<section>
+<div class="row"><span class="tag">V5 · 30 evaluation questions</span><a href="https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/blob/main/results.md">Compare results ↗</a></div>
+<div class="stats"><div><b>20/20</b><small>Retrieval Hit@1</small></div><div><b>19/20</b><small>Exact answers</small></div><div><b>20/20</b><small>Supported claims</small></div><div><b>9/10</b><small>Correct rejections</small></div></div>
+<p>A citation can support a fact even if it misses the question. <a href="https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/blob/main/EVIDENCE.md">Read both failures ↗</a></p>
+</section>
+</main><footer>BM25 retrieval · Rule-based answers · Runs in your browser<a href="https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab#ai-use-and-limitations">AI use &amp; limits ↗</a></footer>
+</body></html>
