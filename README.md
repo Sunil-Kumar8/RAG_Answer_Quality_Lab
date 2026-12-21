@@ -4,7 +4,9 @@ A library lending assistant over [24 original, fictional guides](docs). Ask abou
 
 ## [Before and after](results.md)
 
-On the original questions, Hit@1 rose from 87.5% to 100% and citation faithfulness from 90.3% to 100%. The assistant answered all 32 answerable questions and rejected all four unsupported requests. On [12 additional stress cases](challenge.tsv), it answered seven of eight answerable questions correctly. Both sets informed development. These are regression results on a small synthetic catalog.
+**Held-out results.** On [30 unseen questions](heldout.tsv), Hit@1 stayed at 20/24. Citation faithfulness rose from 22/25 to 15/15, while exact answers fell from 17/24 to 13/24. The revised assistant abstained on ten answerable questions. See the [held-out failure analysis](HELDOUT.md) for the paired comparison and freeze history.
+
+**Development results.** On the original questions, Hit@1 rose from 87.5% to 100% and citation faithfulness from 90.3% to 100%. The assistant answered all 32 answerable questions and rejected all four unsupported requests. On [12 additional stress cases](challenge.tsv), it answered seven of eight answerable questions correctly. Both sets informed development. These are regression results on a small synthetic catalog.
 
 ## Run
 
@@ -17,7 +19,7 @@ python3 -m unittest
 ```
 
 The first command prints `Telescope — includes: a star chart. [docs/telescope.md]`.
-The second command runs both versions on both datasets. It rewrites the [results table](results.md) and four linked TSV traces. See [failure analysis](FAILURES.md) for examples.
+The second command runs both versions on all three datasets. It rewrites the [results table](results.md) and six linked TSV traces. See [development failure analysis](FAILURES.md) for examples.
 
 ## Pipeline
 

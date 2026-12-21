@@ -1,0 +1,31 @@
+question	doc	field	expected	retrieved	prediction	hit1	hit3	faithful	correct	coverage	rejected
+What accessories are included in the camera kit for a weekend shoot?	camera-kit	Includes	a spare battery	camera-kit, video-camera, birding-kit	Camera kit | Includes | a spare battery | camera-kit	True	True	True	True	True	N/A
+I'm filming a school play. How long is the video camera loan?	video-camera	Loan period	3 days	video-camera, camera-kit	Video camera | Loan period | 3 days | video-camera	True	True	True	True	True	N/A
+Which counter handles tripod pickup?	tripod	Pickup location	the studio	tripod	Tripod | Pickup location | the studio | tripod	True	True	True	True	True	N/A
+Does the audio recorder come with any accessories for outdoor interviews?	audio-recorder	Includes	a windscreen	audio-recorder	abstain	True	True	N/A	False	False	N/A
+How many days do I get with a USB mic?	usb-microphone	Loan period	4 days	usb-microphone, audio-recorder, birding-kit	abstain	True	True	N/A	False	False	N/A
+I'm starting a podcast. Where can I pick up the recording kit for that?	podcast-kit	Pickup location	the studio	podcast-kit, birding-kit, repair-kit	abstain	True	True	N/A	False	False	N/A
+What comes with the stand for my notebook computer?	laptop-stand	Includes	a travel pouch	laptop-stand, laptop, projector-screen	Laptop stand | Includes | a travel pouch | laptop-stand	True	True	True	True	True	N/A
+How long is the loan period on a stand for my laptop?	laptop-stand	Loan period	14 days	laptop-stand, laptop, projector-screen	Laptop stand | Loan period | 14 days | laptop-stand	True	True	True	True	True	N/A
+Where should I go to collect a standard tablet instead of a drawing tablet?	tablet	Pickup location	the help desk	drawing-tablet, tablet	abstain	False	True	N/A	False	False	N/A
+Which desk do I visit to pick up a graphics tablet?	drawing-tablet	Pickup location	the design lab	drawing-tablet, tablet, usb-microphone	Drawing tablet | Pickup location | the design lab | drawing-tablet	True	True	True	True	True	N/A
+For a movie night, how many days can we borrow the projector without the screen?	projector	Loan period	2 days	projector-screen, projector, audio-recorder	abstain	False	True	N/A	False	False	N/A
+Where is the pickup point for the screen that pairs with the projector?	projector-screen	Pickup location	the events office	projector, projector-screen	Projector | Pickup location | the events office | projector	False	True	True	False	True	N/A
+Where can I pick up a telescope before a camping trip?	telescope	Pickup location	the science room	telescope	abstain	True	True	N/A	False	False	N/A
+What accessories are supplied with the charger for my phone?	phone-charger	Includes	a wall plug	phone-charger	Phone charger | Includes | a wall plug | phone-charger	True	True	True	True	True	N/A
+What's the checkout duration for the telescope with a star chart?	telescope	Loan period	14 days	telescope	Telescope | Loan period | 14 days | telescope	True	True	True	True	True	N/A
+Where do students collect the microscope before class?	microscope	Pickup location	the science room	microscope	abstain	True	True	N/A	False	False	N/A
+What is the borrowing period for the kit with binoculars?	birding-kit	Loan period	10 days	birding-kit, podcast-kit, repair-kit	Birding kit | Loan period | 10 days | birding-kit	True	True	True	True	True	N/A
+Where are the gardening implements handed out?	garden-tools	Pickup location	the garden gate		abstain	False	False	N/A	False	False	N/A
+What does the sewing machine include for threading?	sewing-machine	Includes	three bobbins	sewing-machine	Sewing machine | Includes | three bobbins | sewing-machine	True	True	True	True	True	N/A
+How long before I need to bring the repair kit back?	repair-kit	Loan period	5 days	repair-kit, birding-kit, podcast-kit	abstain	True	True	N/A	False	False	N/A
+Which desk issues the board game?	board-game	Pickup location	the youth desk	board-game, usb-microphone, tablet	abstain	True	True	N/A	False	False	N/A
+What is included to help me assemble the puzzle?	puzzle	Includes	a reference picture	puzzle, tablet, laptop	Puzzle | Includes | a reference picture | puzzle	True	True	True	True	True	N/A
+Besides the instrument itself, what comes with a guitar?	guitar	Includes	a tuner	guitar	Guitar | Includes | a tuner | guitar	True	True	True	True	True	N/A
+Where can I collect the instrument with a sustain pedal?	keyboard	Pickup location	the music room	keyboard	Keyboard | Pickup location | the music room | keyboard	True	True	True	True	True	N/A
+How many days can I extend my telescope loan?	-	-	-	telescope, audio-recorder, birding-kit	Telescope | Loan period | 14 days | telescope	N/A	N/A	True	N/A	N/A	False
+Where do I return a borrowed laptop after closing time?	-	-	-	laptop, laptop-stand	abstain	N/A	N/A	N/A	N/A	N/A	True
+Does the video camera record in 4K?	-	-	-	video-camera, camera-kit	abstain	N/A	N/A	N/A	N/A	N/A	True
+What comes with the electric piano bench?	-	-	-		abstain	N/A	N/A	N/A	N/A	N/A	True
+Where can I collect a replacement power adapter by itself?	-	-	-	laptop	abstain	N/A	N/A	N/A	N/A	N/A	True
+How much is the late fee for garden tools?	-	-	-	garden-tools, birding-kit	abstain	N/A	N/A	N/A	N/A	N/A	True

@@ -46,8 +46,9 @@ def evaluate():
     table = ['# Answer quality before and after', '',
              'Both versions use the same guides and scoring rules. Changes are in percentage points.',
              '', 'Faithfulness counts emitted answers. Coverage counts answerable questions that received an answer.']
-    for dataset, title, prefix in [('cases.tsv', 'Original 36 cases (used for tuning)', ''),
-                                   ('challenge.tsv', '12 additional stress cases', 'stress-')]:
+    for dataset, title, prefix in [('heldout.tsv', '30 held-out questions (no tuning)', 'heldout-'),
+                                   ('cases.tsv', 'Original 36 cases (used for tuning)', ''),
+                                   ('challenge.tsv', '12 additional stress cases (used for tuning)', 'stress-')]:
         before = run(dataset, bm25, baseline_generate, prefix + 'baseline.tsv')
         after = run(dataset, retrieve, generate, prefix + 'trace.tsv')
         table.extend(['', '## ' + title, '',

@@ -4,6 +4,19 @@ Both versions use the same guides and scoring rules. Changes are in percentage p
 
 Faithfulness counts emitted answers. Coverage counts answerable questions that received an answer.
 
+## 30 held-out questions (no tuning)
+
+[Before](heldout-baseline.tsv) · [After](heldout-trace.tsv)
+
+| Metric | Before | After | Change (pp) |
+|---|---:|---:|---:|
+| Hit@1 | 20/24 (83.3%) | 20/24 (83.3%) | +0.0 |
+| Hit@3 | 23/24 (95.8%) | 23/24 (95.8%) | +0.0 |
+| Faithfulness | 22/25 (88.0%) | 15/15 (100.0%) | +12.0 |
+| Exact answer | 17/24 (70.8%) | 13/24 (54.2%) | -16.7 |
+| Correct rejection | 3/6 (50.0%) | 5/6 (83.3%) | +33.3 |
+| Coverage | 22/24 (91.7%) | 14/24 (58.3%) | -33.3 |
+
 ## Original 36 cases (used for tuning)
 
 [Before](baseline.tsv) · [After](trace.tsv)
@@ -17,7 +30,7 @@ Faithfulness counts emitted answers. Coverage counts answerable questions that r
 | Correct rejection | 2/4 (50.0%) | 4/4 (100.0%) | +50.0 |
 | Coverage | 29/32 (90.6%) | 32/32 (100.0%) | +9.4 |
 
-## 12 additional stress cases
+## 12 additional stress cases (used for tuning)
 
 [Before](stress-baseline.tsv) · [After](stress-trace.tsv)
 
