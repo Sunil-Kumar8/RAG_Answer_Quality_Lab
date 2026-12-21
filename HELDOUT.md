@@ -4,7 +4,7 @@ The revised assistant produced fewer unsupported claims, but it answered fewer q
 
 ## Protocol
 
-I authored [30 new questions](heldout.tsv) after development and [committed the labels](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/215f5493837aeacbb112d3e0fee02572fa3e7af4) before scoring. The [split test](test_heldout.py) checks normalized question uniqueness against the 48 development examples. Each of the 24 answerable cases targets a distinct guide and field combination absent from development. The other six ask for unsupported information. The guides themselves are unchanged.
+Codex authored [30 new questions](heldout.tsv) after development and [committed the labels](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/215f5493837aeacbb112d3e0fee02572fa3e7af4) before scoring. The [split test](test_heldout.py) checks normalized question uniqueness against the 48 development examples. Each of the 24 answerable cases targets a distinct guide and field combination absent from development. The other six ask for unsupported information. The guides themselves are unchanged.
 
 Both pipelines and all scoring rules come from [the frozen version](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/fe33108be1db9378dfffca25660f00f07d768b28). Only the dataset list changed in the evaluator. Run `python3 evaluate.py` to reproduce the [table](results.md), [baseline trace](heldout-baseline.tsv) and [revised trace](heldout-trace.tsv). Question numbers below count data rows starting at 1.
 
@@ -18,4 +18,4 @@ Both pipelines and all scoring rules come from [the frozen version](https://gith
 
 All 15 revised answers matched their citations. Two still failed the task. Q12 cited the wrong item, and Q25 gave the standard 14-day telescope loan when asked about extensions. The telescope guide does not establish an extension policy. The revised assistant correctly declined two other unsupported requests that fooled the baseline, about after-hours returns and a standalone replacement adapter.
 
-Coverage fell from 22/24 to 14/24. The revised version is preferable for avoiding unsupported citations in this sample. The baseline supplied more correct answers. These are small, hand-written cases from a known catalog, and only six test rejection. Future work should separate item recognition from intent detection and use a fresh split after any tuning.
+Coverage fell from 22/24 to 14/24. The revised version is preferable for avoiding unsupported citations in this sample. The baseline supplied more correct answers. These are small, AI-generated cases from a known catalog, and only six test rejection. Future work should separate item recognition from intent detection and use a fresh split after any tuning.

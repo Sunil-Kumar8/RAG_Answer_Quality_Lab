@@ -1,67 +1,50 @@
 # RAG Answer Quality Lab
 
-A library lending assistant over [24 original, fictional guides](docs). Ask about a loan period, pickup location or included accessory. Python 3.9+ is the only dependency. No API key, model download or network access is required.
+**Can a cited answer be faithful and still be wrong?** A borrower asks which batteries come with a board game. The assistant replies “a rulebook” and cites the [right guide](docs/board-game.md). The guide confirms the rulebook. It says nothing about batteries.
 
-## [Five-version comparison](results.md)
+This project uses a small library catalog to measure that gap. It runs offline with Python 3.9+ and the standard library.
 
-On [30 new questions](evidence.tsv), V5 improved exact answers from 12/20 to 19/20 and correct rejections from 4/10 to 9/10 versus V4. Coverage rose from 65% to 95%. All 20 emitted claims matched their citations. V5 lost one valid telescope answer and gave an irrelevant answer about batteries. See the [failure analysis and split protocol](EVIDENCE.md).
-
-### Earlier V1–V4 comparison
-
-All 138 earlier examples informed V5 development.
-
-On [30 new questions](scope.tsv), V4 rejected 8/10 unsupported requests, up from 2/10 for V3. Coverage and exact accuracy both rose from 15/20 to 19/20. Citation support stayed at 100%. The two unsupported responses gave true facts that missed the question. See the [failure analysis and split protocol](SCOPE.md).
-
-### Earlier V1–V3 comparison
-
-All 108 earlier questions informed V4 development.
-
-On [30 fresh questions](fresh.tsv), V3 raised coverage and exact accuracy from 11/24 to 19/24 versus V2. Citation support stayed at 100% (21/21 for V3). V3 tied V1 on exact answers and declined four of six unsupported questions. See the [failure analysis and evaluation protocol](FRESH.md).
-
-### Earlier V1 and V2 comparisons
-
-All earlier sets informed V3 development.
-
-**Held-out results.** On [30 unseen questions](heldout.tsv), Hit@1 stayed at 20/24. Citation faithfulness rose from 22/25 to 15/15, while exact answers fell from 17/24 to 13/24. The revised assistant abstained on ten answerable questions. See the [held-out failure analysis](HELDOUT.md) for the paired comparison and freeze history.
-
-**Development results.** On the original questions, Hit@1 rose from 87.5% to 100% and citation faithfulness from 90.3% to 100%. The assistant answered all 32 answerable questions and rejected all four unsupported requests. On [12 additional stress cases](challenge.tsv), it answered seven of eight answerable questions correctly. Both sets informed development. These are regression results on a small synthetic catalog.
-
-## Run
-
-From the repository root, run
+## Try it
 
 ```sh
+git clone https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab.git
+cd RAG_Answer_Quality_Lab
 python3 v5.py "What comes with the telescope?"
+python3 evaluate.py --errors
+```
+
+The first answer is `Telescope — includes: a star chart. [docs/telescope.md]`. The second command runs the latest 30 questions and shows the evidence, expected answer and prediction for each V5 mistake. It leaves the published files untouched.
+
+To rebuild the [results tables](results.md) and 18 prediction files, then run the tests, use
+
+```sh
 python3 evaluate.py
 python3 -m unittest
 ```
 
-The first command prints `Telescope — includes: a star chart. [docs/telescope.md]`.
-The second command runs all five versions on evidence.tsv and reproduces the earlier comparisons. It rewrites the [results table](results.md) and 18 linked traces. See [development failure analysis](FAILURES.md) for examples.
+## What the scores mean
 
-## Pipeline
+The [latest set](evidence.tsv) contains 20 answerable questions and 10 requests the guides cannot resolve. V1 is the BM25 baseline. V5 adds catalog aliases, plural handling and checks for whether the question can be answered from a guide.
 
-Each Markdown guide is one passage. All versions use BM25 over titles and field values with k1 = 1.2 and b = 0.75. Only positive matches qualify. Ties use filename order.
+| Measure | V1 | V5 |
+|---|---:|---:|
+| Intended guide ranked first | 15/20 | 20/20 |
+| Intended guide in top three | 17/20 | 20/20 |
+| Exact answers | 10/20 | 19/20 |
+| Answerable questions attempted | 13/20 | 19/20 |
+| Unsupported requests declined | 2/10 | 9/10 |
+| Claims supported by their citation | 20/21 | 20/20 |
 
-- **V1** uses the [original ranking and answer rules](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/tree/e052bdfb9e56eed4841af7da37fa0739bdc1d61c). It combines a title inferred from the question with the first result's value.
-- **V2** normalizes catalog aliases and reversed compound names, then promotes a single resolved item within BM25 results. A unique included accessory can also identify the item. Multiple named items, unrecognized item suffixes and missing evidence trigger abstention. The generator extracts the title, field value and citation from one matching top-three guide. Return questions yield a loan duration.
+V5 found every intended guide. It still missed two requests. It declined a valid telescope pickup question and answered the board-game question above. [Read the one-page failure analysis](EVIDENCE.md) or [inspect all 30 predictions](evidence-v5.tsv).
 
-- **V3** expands catalog aliases, handles some exclusions and accepts more wording after a title. It checks for a single supported intent separately and extracts the answer only from the identified guide in the retrieved context.
+## How it works
 
-- **V4** checks whether a location or duration request concerns borrowing, recognizes additional loan and accessory phrases, and reuses V3’s catalog matching and citation format.
+1. Each of the [24 fictional guides](docs) is one passage. [BM25](lab.py) ranks titles and field values. Catalog matching can move a recognized item to the top.
+2. [V5](v5.py) checks the requested item and field against the top three passages. It formats a single fact and citation or abstains. Generation uses rules and templates. No LLM runs at inference time.
+3. [The evaluator](evaluate.py) checks the subject, field and value against the cited passage for faithfulness and against the labeled answer for accuracy. Abstentions count as misses on answerable questions and are excluded from faithfulness. Unsupported requests are scored separately.
 
-- **V5** maps plural catalog terms to their base forms, checks that location questions concern pickup, and requires evidence for named accessories in yes/no requests.
+## AI use and limitations
 
-All versions use templates and intent rules without an LLM.
+The project brief specified the retrieval and faithfulness metrics and requested successive versions and fresh evaluations. **OpenAI Codex** wrote the Python implementations, evaluator, tests, fictional guides, questions, expected answers, README and failure analyses. Codex also ran the tests and evaluation. The Python scripts calculate the scores directly from the predictions.
 
-## Evaluation
-
-[Cases](cases.tsv) contains one direct question per guide, eight harder variants and four unsupported questions marked with a dash. Each answerable row specifies one intended document, field and value. These hand-written labels are a small diagnostic set. Some variants are ambiguous.
-
-- Hit@k counts answerable questions with the intended file in the first k results.
-- Faithfulness checks every emitted claim, including responses to unsupported questions. The cited passage must be retrieved and match the subject, field and value together. Abstentions are excluded. This exact check depends on the structured format.
-- Exact answer compares the same three components with the gold answer independently of citation. Abstentions count as misses on answerable questions.
-- Coverage is the fraction of answerable questions that receive an answer.
-- Correct rejection measures abstention on unsupported questions only.
-
-To extend the corpus, copy a guide's format with a unique title and filename, add labeled rows to cases.tsv and rerun the tests and evaluation.
+The same AI tool wrote the rules and the evaluation questions. The [V5 code](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/08cf82b03e73add910cfb7b5cd5248aac14aad9f) was frozen before the [last 30 labels](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/3154d1af9c1f58eb9319bd640d74d36ea79a63fe) were written. The other 138 questions informed development. The latest set deliberately stresses plural names and accessories. An independent test with real borrower questions would be needed to estimate performance outside this catalog.

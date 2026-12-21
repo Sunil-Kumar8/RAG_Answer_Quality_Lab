@@ -4,9 +4,9 @@ On [30 fresh questions](fresh.tsv), V3 answered 19 of 24 answerable questions co
 
 ## Protocol
 
-The previous 78 cases, including the earlier holdout, informed V3 development. I [froze V3](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/ad34872c2d4e707c0b6e7651efbd4c352cc0eaca) before writing and [publishing the new labels](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/fcb795ebd4c0e4be048f36c16c955d020cc03dd2). No pipeline was tuned after that. The same scoring functions evaluated all three.
+The previous 78 cases, including the earlier holdout, informed V3 development. Codex [froze V3](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/ad34872c2d4e707c0b6e7651efbd4c352cc0eaca) before writing and [publishing the new labels](https://github.com/Sunil-Kumar8/RAG_Answer_Quality_Lab/commit/fcb795ebd4c0e4be048f36c16c955d020cc03dd2). No pipeline was tuned after that. The same scoring functions evaluated all three.
 
-The fresh set includes one question per guide and six unsupported requests. Fourteen guide and field combinations were new, and ten were familiar facts in new wording. The [split test](test_fresh.py) checks these counts, label consistency and normalized question overlap. I wrote the questions with knowledge of the catalog and pipelines. This small sample cannot establish performance on independently collected traffic.
+The fresh set includes one question per guide and six unsupported requests. Fourteen guide and field combinations were new, and ten were familiar facts in new wording. The [split test](test_fresh.py) checks these counts, label consistency and normalized question overlap. Codex wrote the questions with knowledge of the catalog and pipelines. This small sample cannot establish performance on independently collected traffic.
 
 ## Where the gains came from
 
