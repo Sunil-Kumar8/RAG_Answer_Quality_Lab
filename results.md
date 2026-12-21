@@ -1,10 +1,23 @@
-# Answer quality across three versions
-
-## Fresh evaluation on 30 unseen questions
-
-[Questions](fresh.tsv) · [V1](fresh-v1.tsv) · [V2](fresh-v2.tsv) · [V3](fresh-v3.tsv) · [Analysis](FRESH.md)
+# Answer quality across four versions
 
 Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.
+
+## 30 new questions including 10 unsupported requests
+
+[Questions](scope.tsv) · [V1](scope-v1.tsv) · [V2](scope-v2.tsv) · [V3](scope-v3.tsv) · [V4](scope-v4.tsv) · [Analysis](SCOPE.md)
+
+| Metric | V1 baseline | V2 strict | V3 | V4 |
+|---|---:|---:|---:|---:|
+| Hit@1 | 17/20 (85.0%) | 17/20 (85.0%) | 19/20 (95.0%) | 19/20 (95.0%) |
+| Hit@3 | 17/20 (85.0%) | 17/20 (85.0%) | 19/20 (95.0%) | 19/20 (95.0%) |
+| Faithfulness | 19/20 (95.0%) | 13/13 (100.0%) | 23/23 (100.0%) | 21/21 (100.0%) |
+| Exact answer | 11/20 (55.0%) | 8/20 (40.0%) | 15/20 (75.0%) | 19/20 (95.0%) |
+| Correct rejection | 2/10 (20.0%) | 5/10 (50.0%) | 2/10 (20.0%) | 8/10 (80.0%) |
+| Coverage | 12/20 (60.0%) | 8/20 (40.0%) | 15/20 (75.0%) | 19/20 (95.0%) |
+
+## Historical V1–V3 evaluation (used for V4 development)
+
+[Questions](fresh.tsv) · [V1](fresh-v1.tsv) · [V2](fresh-v2.tsv) · [V3](fresh-v3.tsv) · [Analysis](FRESH.md)
 
 | Metric | V1 baseline | V2 strict | V3 |
 |---|---:|---:|---:|
@@ -14,6 +27,7 @@ Faithfulness counts emitted answers. Coverage counts answerable questions receiv
 | Exact answer | 19/24 (79.2%) | 11/24 (45.8%) | 19/24 (79.2%) |
 | Correct rejection | 4/6 (66.7%) | 5/6 (83.3%) | 4/6 (66.7%) |
 | Coverage | 20/24 (83.3%) | 11/24 (45.8%) | 19/24 (79.2%) |
+
 
 ## Historical V1 and V2 comparisons
 

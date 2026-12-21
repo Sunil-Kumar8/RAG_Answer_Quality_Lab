@@ -2,7 +2,13 @@
 
 A library lending assistant over [24 original, fictional guides](docs). Ask about a loan period, pickup location or included accessory. Python 3.9+ is the only dependency. No API key, model download or network access is required.
 
-## [Three-version comparison](results.md)
+## [Four-version comparison](results.md)
+
+On [30 new questions](scope.tsv), V4 rejected 8/10 unsupported requests, up from 2/10 for V3. Coverage and exact accuracy both rose from 15/20 to 19/20. Citation support stayed at 100%. The two unsupported responses gave true facts that missed the question. See the [failure analysis and split protocol](SCOPE.md).
+
+### Earlier V1–V3 comparison
+
+All 108 earlier questions informed V4 development.
 
 On [30 fresh questions](fresh.tsv), V3 raised coverage and exact accuracy from 11/24 to 19/24 versus V2. Citation support stayed at 100% (21/21 for V3). V3 tied V1 on exact answers and declined four of six unsupported questions. See the [failure analysis and evaluation protocol](FRESH.md).
 
@@ -19,13 +25,13 @@ All earlier sets informed V3 development.
 From the repository root, run
 
 ```sh
-python3 v3.py "What comes with the telescope?"
+python3 v4.py "What comes with the telescope?"
 python3 evaluate.py
 python3 -m unittest
 ```
 
 The first command prints `Telescope — includes: a star chart. [docs/telescope.md]`.
-The second command runs V1, V2 and V3 on the fresh set and reproduces the historical V1/V2 comparisons. It rewrites the [results table](results.md) and nine linked traces. See [development failure analysis](FAILURES.md) for examples.
+The second command runs all four versions on scope.tsv and reproduces the earlier comparisons. It rewrites the [results table](results.md) and 13 linked traces. See [development failure analysis](FAILURES.md) for examples.
 
 ## Pipeline
 
@@ -35,6 +41,8 @@ Each Markdown guide is one passage. All versions use BM25 over titles and field 
 - **V2** normalizes catalog aliases and reversed compound names, then promotes a single resolved item within BM25 results. A unique included accessory can also identify the item. Multiple named items, unrecognized item suffixes and missing evidence trigger abstention. The generator extracts the title, field value and citation from one matching top-three guide. Return questions yield a loan duration.
 
 - **V3** expands catalog aliases, handles some exclusions and accepts more wording after a title. It checks for a single supported intent separately and extracts the answer only from the identified guide in the retrieved context.
+
+- **V4** checks whether a location or duration request concerns borrowing, recognizes additional loan and accessory phrases, and reuses V3’s catalog matching and citation format.
 
 All versions use templates and intent rules without an LLM.
 

@@ -1,5 +1,6 @@
 import csv
 import v3
+import v4
 from lab import baseline_generate, bm25, ROOT, DOCS, generate, retrieve
 
 
@@ -45,17 +46,24 @@ def score(rows, key):
 
 def evaluate():
     versions = [(bm25, baseline_generate), (retrieve, generate), (v3.retrieve, v3.generate)]
-    runs = [run('fresh.tsv', rank, answer, f'fresh-v{i}.tsv')
-            for i, (rank, answer) in enumerate(versions, 1)]
-    table = ['# Answer quality across three versions', '',
-             '## Fresh evaluation on 30 unseen questions', '',
-             '[Questions](fresh.tsv) · [V1](fresh-v1.tsv) · [V2](fresh-v2.tsv) · [V3](fresh-v3.tsv) · [Analysis](FRESH.md)', '',
-             'Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.', '',
-             '| Metric | V1 baseline | V2 strict | V3 |', '|---|---:|---:|---:|']
-    for key, label in [('hit1', 'Hit@1'), ('hit3', 'Hit@3'), ('faithful', 'Faithfulness'),
-                       ('correct', 'Exact answer'), ('rejected', 'Correct rejection'),
-                       ('coverage', 'Coverage')]:
-        table.append('| ' + label + ' | ' + ' | '.join(score(rows, key)[0] for rows in runs) + ' |')
+    versions.append((v4.retrieve, v4.generate))
+    table = ['# Answer quality across four versions', '',
+             'Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.', '']
+    for dataset, count, title, analysis in [
+            ('scope', 4, '30 new questions including 10 unsupported requests', 'SCOPE'),
+            ('fresh', 3, 'Historical V1–V3 evaluation (used for V4 development)', 'FRESH')]:
+        runs = [run(dataset + '.tsv', rank, answer, f'{dataset}-v{i}.tsv')
+                for i, (rank, answer) in enumerate(versions[:count], 1)]
+        links = [f'[V{i}]({dataset}-v{i}.tsv)' for i in range(1, count + 1)]
+        headers = ['Metric', 'V1 baseline', 'V2 strict', 'V3', 'V4'][:count + 1]
+        table.extend(['## ' + title, '',
+                      ' · '.join([f'[Questions]({dataset}.tsv)', *links, f'[Analysis]({analysis}.md)']),
+                      '', '| ' + ' | '.join(headers) + ' |', '|---|' + '---:|' * count])
+        for key, label in [('hit1', 'Hit@1'), ('hit3', 'Hit@3'), ('faithful', 'Faithfulness'),
+                           ('correct', 'Exact answer'), ('rejected', 'Correct rejection'),
+                           ('coverage', 'Coverage')]:
+            table.append('| ' + label + ' | ' + ' | '.join(score(rows, key)[0] for rows in runs) + ' |')
+        table.append('')
     table.extend(['', '## Historical V1 and V2 comparisons', '',
              'All three older sets informed V3 development.', '',
              'Both versions use the same guides and scoring rules. Changes are in percentage points.',
