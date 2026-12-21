@@ -1,6 +1,7 @@
 import csv
 import v3
 import v4
+import v5
 from lab import baseline_generate, bm25, ROOT, DOCS, generate, retrieve
 
 
@@ -46,16 +47,17 @@ def score(rows, key):
 
 def evaluate():
     versions = [(bm25, baseline_generate), (retrieve, generate), (v3.retrieve, v3.generate)]
-    versions.append((v4.retrieve, v4.generate))
-    table = ['# Answer quality across four versions', '',
+    versions.extend([(v4.retrieve, v4.generate), (v5.retrieve, v5.generate)])
+    table = ['# Answer quality across five versions', '',
              'Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.', '']
     for dataset, count, title, analysis in [
-            ('scope', 4, '30 new questions including 10 unsupported requests', 'SCOPE'),
+            ('evidence', 5, '30 new questions including 10 unsupported requests', 'EVIDENCE'),
+            ('scope', 4, 'Historical V1–V4 evaluation (used for V5 development)', 'SCOPE'),
             ('fresh', 3, 'Historical V1–V3 evaluation (used for V4 development)', 'FRESH')]:
         runs = [run(dataset + '.tsv', rank, answer, f'{dataset}-v{i}.tsv')
                 for i, (rank, answer) in enumerate(versions[:count], 1)]
         links = [f'[V{i}]({dataset}-v{i}.tsv)' for i in range(1, count + 1)]
-        headers = ['Metric', 'V1 baseline', 'V2 strict', 'V3', 'V4'][:count + 1]
+        headers = ['Metric', 'V1 baseline', 'V2 strict', 'V3', 'V4', 'V5'][:count + 1]
         table.extend(['## ' + title, '',
                       ' · '.join([f'[Questions]({dataset}.tsv)', *links, f'[Analysis]({analysis}.md)']),
                       '', '| ' + ' | '.join(headers) + ' |', '|---|' + '---:|' * count])

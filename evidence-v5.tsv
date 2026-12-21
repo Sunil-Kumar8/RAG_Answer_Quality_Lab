@@ -1,0 +1,31 @@
+question	doc	field	expected	retrieved	prediction	hit1	hit3	faithful	correct	coverage	rejected
+Which desk should our photography club visit to collect camera kits?	camera-kit	Pickup location	the media desk	camera-kit, video-camera, birding-kit	Camera kit | Pickup location | the media desk | camera-kit	True	True	True	True	True	N/A
+Does the video camera come with a microphone?	video-camera	Includes	a microphone	video-camera, camera-kit, usb-microphone	Video camera | Includes | a microphone | video-camera	True	True	True	True	True	N/A
+How long are tripods loaned out to students?	tripod	Loan period	10 days	tripod	Tripod | Loan period | 10 days | tripod	True	True	True	True	True	N/A
+What comes with an audio recorder to reduce wind noise?	audio-recorder	Includes	a windscreen	audio-recorder	Audio recorder | Includes | a windscreen | audio-recorder	True	True	True	True	True	N/A
+Where can visiting speakers pick up USB microphones for an event?	usb-microphone	Pickup location	the media desk	usb-microphone, video-camera	USB microphone | Pickup location | the media desk | usb-microphone	True	True	True	True	True	N/A
+Are two headphones included with a podcast kit?	podcast-kit	Includes	two headphones	podcast-kit, birding-kit, repair-kit	Podcast kit | Includes | two headphones | podcast-kit	True	True	True	True	True	N/A
+How many hours can a visitor keep one of the library laptops?	laptop	Loan period	6 hours	laptop, laptop-stand, phone-charger	Laptop | Loan period | 6 hours | laptop	True	True	True	True	True	N/A
+What is included when borrowing a stand for a laptop?	laptop-stand	Includes	a travel pouch	laptop-stand, laptop, projector-screen	Laptop stand | Includes | a travel pouch | laptop-stand	True	True	True	True	True	N/A
+Where can I find a tablet to borrow for reading?	tablet	Pickup location	the help desk	tablet, drawing-tablet	Tablet | Pickup location | the help desk | tablet	True	True	True	True	True	N/A
+What's the loan duration for graphics tablets used in class?	drawing-tablet	Loan period	3 days	drawing-tablet, tablet	Drawing tablet | Loan period | 3 days | drawing-tablet	True	True	True	True	True	N/A
+Does the projector include an HDMI cable?	projector	Includes	an HDMI cable	projector, mobile-hotspot, projector-screen	Projector | Includes | an HDMI cable | projector	True	True	True	True	True	N/A
+Which office handles pickup of projector screens for conferences?	projector-screen	Pickup location	the events office	projector-screen, projector	Projector screen | Pickup location | the events office | projector-screen	True	True	True	True	True	N/A
+How many days are mobile hotspots lent out for?	mobile-hotspot	Loan period	21 days	mobile-hotspot, audio-recorder, birding-kit	Mobile hotspot | Loan period | 21 days | mobile-hotspot	True	True	True	True	True	N/A
+What comes in the box with the phone charger?	phone-charger	Includes	a wall plug	phone-charger	Phone charger | Includes | a wall plug | phone-charger	True	True	True	True	True	N/A
+Where do I go for a telescope before our astronomy outing?	telescope	Pickup location	the science room	telescope	abstain	True	True	N/A	False	False	N/A
+What accessories are provided when we check out microscopes?	microscope	Includes	six slides	microscope	Microscope | Includes | six slides | microscope	True	True	True	True	True	N/A
+How long is a birdwatching kit checked out for?	birding-kit	Loan period	10 days	birding-kit, podcast-kit, repair-kit	Birding kit | Loan period | 10 days | birding-kit	True	True	True	True	True	N/A
+Where should a community group collect garden tools on planting day?	garden-tools	Pickup location	the garden gate	garden-tools, birding-kit	Garden tools | Pickup location | the garden gate | garden-tools	True	True	True	True	True	N/A
+Does a sewing machine come with three bobbins?	sewing-machine	Includes	three bobbins	sewing-machine	Sewing machine | Includes | three bobbins | sewing-machine	True	True	True	True	True	N/A
+What's the time limit on borrowing a repair kit from the library?	repair-kit	Loan period	5 days	repair-kit, birding-kit, podcast-kit	Repair kit | Loan period | 5 days | repair-kit	True	True	True	True	True	N/A
+Where on the keyboard is the volume control?	-	-	-	keyboard	abstain	N/A	N/A	N/A	N/A	N/A	True
+Is a hard case included with the guitar?	-	-	-	guitar	abstain	N/A	N/A	N/A	N/A	N/A	True
+Where can I find the model number of the audio recorder?	-	-	-	audio-recorder	abstain	N/A	N/A	N/A	N/A	N/A	True
+Does the telescope come with a tripod?	-	-	-	tripod, telescope	abstain	N/A	N/A	N/A	N/A	N/A	True
+Which batteries are included with the board game?	-	-	-	board-game	Board game | Includes | a rulebook | board-game	N/A	N/A	True	N/A	N/A	False
+Where is the charging port on a mobile hotspot?	-	-	-	mobile-hotspot	abstain	N/A	N/A	N/A	N/A	N/A	True
+Does the puzzle include a storage mat?	-	-	-	puzzle	abstain	N/A	N/A	N/A	N/A	N/A	True
+How long does it take to set up the projector screen?	-	-	-	projector-screen, projector	abstain	N/A	N/A	N/A	N/A	N/A	True
+Where can I collect a portable scanner for digitizing photos?	-	-	-		abstain	N/A	N/A	N/A	N/A	N/A	True
+Can I keep a laptop overnight for an extra fee?	-	-	-	laptop, laptop-stand	abstain	N/A	N/A	N/A	N/A	N/A	True

@@ -2,7 +2,13 @@
 
 A library lending assistant over [24 original, fictional guides](docs). Ask about a loan period, pickup location or included accessory. Python 3.9+ is the only dependency. No API key, model download or network access is required.
 
-## [Four-version comparison](results.md)
+## [Five-version comparison](results.md)
+
+On [30 new questions](evidence.tsv), V5 improved exact answers from 12/20 to 19/20 and correct rejections from 4/10 to 9/10 versus V4. Coverage rose from 65% to 95%. All 20 emitted claims matched their citations. V5 lost one valid telescope answer and gave an irrelevant answer about batteries. See the [failure analysis and split protocol](EVIDENCE.md).
+
+### Earlier V1–V4 comparison
+
+All 138 earlier examples informed V5 development.
 
 On [30 new questions](scope.tsv), V4 rejected 8/10 unsupported requests, up from 2/10 for V3. Coverage and exact accuracy both rose from 15/20 to 19/20. Citation support stayed at 100%. The two unsupported responses gave true facts that missed the question. See the [failure analysis and split protocol](SCOPE.md).
 
@@ -25,13 +31,13 @@ All earlier sets informed V3 development.
 From the repository root, run
 
 ```sh
-python3 v4.py "What comes with the telescope?"
+python3 v5.py "What comes with the telescope?"
 python3 evaluate.py
 python3 -m unittest
 ```
 
 The first command prints `Telescope — includes: a star chart. [docs/telescope.md]`.
-The second command runs all four versions on scope.tsv and reproduces the earlier comparisons. It rewrites the [results table](results.md) and 13 linked traces. See [development failure analysis](FAILURES.md) for examples.
+The second command runs all five versions on evidence.tsv and reproduces the earlier comparisons. It rewrites the [results table](results.md) and 18 linked traces. See [development failure analysis](FAILURES.md) for examples.
 
 ## Pipeline
 
@@ -43,6 +49,8 @@ Each Markdown guide is one passage. All versions use BM25 over titles and field 
 - **V3** expands catalog aliases, handles some exclusions and accepts more wording after a title. It checks for a single supported intent separately and extracts the answer only from the identified guide in the retrieved context.
 
 - **V4** checks whether a location or duration request concerns borrowing, recognizes additional loan and accessory phrases, and reuses V3’s catalog matching and citation format.
+
+- **V5** maps plural catalog terms to their base forms, checks that location questions concern pickup, and requires evidence for named accessories in yes/no requests.
 
 All versions use templates and intent rules without an LLM.
 

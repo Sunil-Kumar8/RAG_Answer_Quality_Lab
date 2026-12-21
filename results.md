@@ -1,8 +1,21 @@
-# Answer quality across four versions
+# Answer quality across five versions
 
 Faithfulness counts emitted answers. Coverage counts answerable questions receiving an answer.
 
 ## 30 new questions including 10 unsupported requests
+
+[Questions](evidence.tsv) · [V1](evidence-v1.tsv) · [V2](evidence-v2.tsv) · [V3](evidence-v3.tsv) · [V4](evidence-v4.tsv) · [V5](evidence-v5.tsv) · [Analysis](EVIDENCE.md)
+
+| Metric | V1 baseline | V2 strict | V3 | V4 | V5 |
+|---|---:|---:|---:|---:|---:|
+| Hit@1 | 15/20 (75.0%) | 15/20 (75.0%) | 15/20 (75.0%) | 15/20 (75.0%) | 20/20 (100.0%) |
+| Hit@3 | 17/20 (85.0%) | 17/20 (85.0%) | 17/20 (85.0%) | 17/20 (85.0%) | 20/20 (100.0%) |
+| Faithfulness | 20/21 (95.2%) | 13/13 (100.0%) | 20/20 (100.0%) | 19/19 (100.0%) | 20/20 (100.0%) |
+| Exact answer | 10/20 (50.0%) | 6/20 (30.0%) | 12/20 (60.0%) | 12/20 (60.0%) | 19/20 (95.0%) |
+| Correct rejection | 2/10 (20.0%) | 3/10 (30.0%) | 3/10 (30.0%) | 4/10 (40.0%) | 9/10 (90.0%) |
+| Coverage | 13/20 (65.0%) | 6/20 (30.0%) | 13/20 (65.0%) | 13/20 (65.0%) | 19/20 (95.0%) |
+
+## Historical V1–V4 evaluation (used for V5 development)
 
 [Questions](scope.tsv) · [V1](scope-v1.tsv) · [V2](scope-v2.tsv) · [V3](scope-v3.tsv) · [V4](scope-v4.tsv) · [Analysis](SCOPE.md)
 
