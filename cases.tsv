@@ -1,0 +1,37 @@
+question	doc	field	expected
+How long can I keep the camera kit?	camera-kit	Loan period	7 days
+Where do I collect the video camera?	video-camera	Pickup location	the media desk
+What comes with the tripod?	tripod	Includes	a carrying bag
+How many days can I keep the audio recorder?	audio-recorder	Loan period	5 days
+Where is USB microphone pickup?	usb-microphone	Pickup location	the media desk
+What accessories come with the podcast kit?	podcast-kit	Includes	two headphones
+How long can I keep a laptop?	laptop	Loan period	6 hours
+Where can I pick up a laptop stand?	laptop-stand	Pickup location	the help desk
+What comes with the tablet?	tablet	Includes	a stylus
+How long can I keep the drawing tablet?	drawing-tablet	Loan period	3 days
+Where do I collect the projector?	projector	Pickup location	the events office
+What is included with the projector screen?	projector-screen	Includes	a floor stand
+What is the loan period for the mobile hotspot?	mobile-hotspot	Loan period	21 days
+Where can I collect a phone charger?	phone-charger	Pickup location	the front desk
+What comes with the telescope?	telescope	Includes	a star chart
+How long can I keep a microscope?	microscope	Loan period	7 days
+Where can I pick up the birding kit?	birding-kit	Pickup location	the garden gate
+What is included with garden tools?	garden-tools	Includes	gloves
+How long can I keep the sewing machine?	sewing-machine	Loan period	7 days
+Where can I collect a repair kit?	repair-kit	Pickup location	the makerspace
+What does the board game include?	board-game	Includes	a rulebook
+How long can I keep a puzzle?	puzzle	Loan period	21 days
+Where can I collect a guitar?	guitar	Pickup location	the music room
+What comes with the keyboard?	keyboard	Includes	a sustain pedal
+How long can I keep the laptop with a power cable?	laptop	Loan period	6 hours
+Where can I collect the camera kit with a microphone?	camera-kit	Pickup location	the media desk
+What comes with the tablet for drawing?	drawing-tablet	Includes	a pressure pen
+When is the guitar due back?	guitar	Loan period	28 days
+Where can I collect the portable WiFi device?	mobile-hotspot	Pickup location	the front desk
+How long can I keep the notebook computer?	laptop	Loan period	6 hours
+Where can I collect the instrument with a tuner?	guitar	Pickup location	the music room
+What comes with the projector for a screen?	projector	Includes	an HDMI cable
+What is the laptop rental price?	-	-	-
+Where can I collect a canoe?	-	-	-
+How long can I keep the guitar case?	-	-	-
+What comes with a bicycle repair manual?	-	-	-
