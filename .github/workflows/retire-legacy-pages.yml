@@ -1,0 +1,29 @@
+name: Retire legacy Pages records
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/retire-legacy-pages.yml]
+permissions:
+  deployments: write
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Remove two pre-transfer deployment records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="repos/Sunil-Kumar8/RAG_Answer_Quality_Lab/deployments"
+          for sha in 18ceab9f679acaee6ddd3e654a43e9bbdd321f08 92d99627dcc49a5b20eb5ffc7db1b20d810a0a2e; do
+            entry=$(gh api "$base?sha=$sha&environment=github-pages")
+            id=$(jq -er --arg sha "$sha" 'select(length==1) | .[0] | select(.sha==$sha and .environment=="github-pages") | .id' <<< "$entry")
+            state=$(gh api "$base/$id/statuses" --jq '.[0].state')
+            if [[ "$state" != inactive ]]; then
+              gh api -X POST "$base/$id/statuses" -f state=inactive -F auto_inactive=false --silent
+            fi
+            gh api -X DELETE "$base/$id" --silent
+            echo "Removed deployment $id"
+          done
